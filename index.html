@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haiku Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌸 Haiku Generator 🌸</h1>
+            <p>Create beautiful haikus inspired by nature and mood</p>
+        </header>
+
+        <main>
+            <!-- Setup Notice (remove after Supabase config) -->
+            <div id="setup-notice" class="setup-notice" style="display: none;">
+                <h3>⚠️ Setup Required</h3>
+                <p>Please configure your Supabase credentials in <code>config.js</code> to enable database storage.</p>
+                <button onclick="hideSetupNotice()" class="secondary-btn">Use Local Mode</button>
+            </div>
+
+            <!-- Haiku Generation Form -->
+            <section class="generator-section">
+                <form id="haiku-form" class="haiku-form">
+                    <div class="form-group">
+                        <label for="theme">Theme:</label>
+                        <input type="text" id="theme" name="theme" placeholder="e.g., love, solitude, change, hope" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mood">Mood:</label>
+                        <select id="mood" name="mood" required>
+                            <option value="">Select a mood...</option>
+                            <option value="peaceful">Peaceful</option>
+                            <option value="melancholy">Melancholy</option>
+                            <option value="joyful">Joyful</option>
+                            <option value="contemplative">Contemplative</option>
+                            <option value="mysterious">Mysterious</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nature-element">Nature Element:</label>
+                        <select id="nature-element" name="natureElement" required>
+                            <option value="">Choose nature...</option>
+                            <option value="spring">Spring</option>
+                            <option value="summer">Summer</option>
+                            <option value="autumn">Autumn</option>
+                            <option value="winter">Winter</option>
+                            <option value="ocean">Ocean</option>
+                            <option value="mountain">Mountain</option>
+                            <option value="forest">Forest</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="generate-btn">Generate Haiku</button>
+                </form>
+            </section>
+
+            <!-- Generated Haiku Display -->
+            <section class="haiku-display" id="haiku-display" style="display: none;">
+                <div class="haiku-card">
+                    <div class="haiku-text" id="haiku-text"></div>
+                    <div class="haiku-meta" id="haiku-meta"></div>
+                    <button id="save-haiku-btn" class="save-btn" style="display: none;">Save to Collection</button>
+                </div>
+            </section>
+
+            <!-- Previous Haikus -->
+            <section class="previous-haikus">
+                <div class="section-header">
+                    <h2>Your Haiku Collection</h2>
+                    <button id="load-haikus-btn" class="secondary-btn">Load Collection</button>
+                </div>
+                <div id="haikus-list" class="haikus-list">
+                    <p style="text-align: center; color: #7f8c8d;">Generate your first haiku to start your collection!</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Created with ❤️ for poetry lovers | Powered by Supabase & Cloudflare</p>
+        </footer>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loading" class="loading" style="display: none;">
+        <div class="spinner"></div>
+        <p>Crafting your haiku...</p>
+    </div>
+
+    <!-- Include configuration and main script -->
+    <script src="config.js"></script>
+    <script src="haiku-generator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
